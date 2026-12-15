@@ -1,0 +1,12 @@
+{
+  "title":"Pressure Pilot",
+  "config":{
+    "step":{"user":{
+      "title":"Choose a local barometer",
+      "description":"Use a fixed sensor. Indoor pressure works. For optional wetness forecasts, choose a local detector that turns on when rain is detected.",
+      "data":{"pressure":"Atmospheric pressure","rain":"Rain detector (optional)"}
+    }},
+    "error":{"invalid_pressure":"Choose a working pressure entity with units such as hPa, Pa or inHg."},
+    "abort":{"already_configured":"This barometer is already configured."}
+  }
+}

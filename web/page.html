@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src wss: ws://localhost:* ws://127.0.0.1:*; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Pressure Pilot · Weather outlook</title>
+<style>/*CSS*/</style></head><body>
+<header><nav><div class="brand"><svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#15453b"/><circle cx="22" cy="14" r="6" fill="#ffba73"/><path d="M5 23Q10 16 17 21T33 19M8 27Q14 23 19 26T30 25" stroke="#fff7df" stroke-width="2" fill="none"/></svg>Pressure Pilot</div>
+<div class="views"><button id="viewForecast" aria-pressed="true">Forecast</button><button id="viewModels" aria-pressed="false">Models</button></div>
+<div class="actions"><button id="import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Import file</button><button id="connect" class="primary"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M7 11l-2 2a4.24 4.24 0 0 0 6 6l2-2m-2-10 2-2a4.24 4.24 0 0 1 6 6l-2 2"/></svg>Connect<span class="wide"> Home Assistant</span></button></div></nav></header>
+<main>
+<div class="source"><span id="badge">Demo data</span><span id="sensor">Simulated barometer</span><time id="asof"></time><button aria-label="About this forecast" id="explain">?</button></div>
+<div id="notice" role="status" hidden></div>
+<div class="forecast" id="weather"></div>
+<div id="analytics" hidden><div class="intro"><div><h1>Model comparison</h1><p id="period"></p></div>
+<div class="actions"><div class="seg" id="ranges"><button data-days="7">7D</button><button data-days="30" class="on">30D</button><button data-days="90">90D</button><button data-days="180">All</button></div><button id="export" title="Export hourly forecast results" aria-label="Export CSV"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button></div></div>
+<section id="stats">
+<div><label>Latest pressure</label><strong id="latest">—</strong><small id="delta"></small></div>
+<div><label>Selected model</label><strong id="active">—</strong><small id="selection"></small></div>
+<div><label>Next 3 hours</label><strong id="future">—</strong><small id="direction"></small></div>
+<div><label>Error reduction</label><strong id="skill">—</strong><small id="basis"></small></div>
+</section>
+<div class="grid"><section id="history">
+<div class="between"><h2 id="charttitle">Error over time</h2><select aria-label="Chart metric" id="metric"><option value="scores">7-day MAE</option><option value="abs">Absolute error</option><option value="pred">Predicted change</option><option value="v">Pressure</option></select></div>
+<p id="help">Rolling mean absolute error (hPa) · lower is better</p>
+<div id="plot" tabindex="0" aria-label="Explore readings with left and right arrows"><div id="chart"></div><aside id="tip" hidden></aside></div>
+<div id="legend"></div>
+</section>
+<section id="ranking"><div class="between"><h2>Leaderboard</h2><button id="reset">Show all</button></div><p>Mean absolute error over the displayed period</p>
+<div id="rows"></div><div id="detail"></div></section></div>
+<section class="strip"><div class="between"><h2>Leader history</h2><small id="switches"></small></div>
+<div id="rail"></div><div class="between"><small id="from"></small><small id="until"></small></div><div id="shares"></div>
+</section>
+</div><footer><span>Pressure Pilot · Local analysis</span><button id="demo">Load demo</button><button id="about">How scoring works</button></footer>
+</main>
+<dialog id="modal"><button class="close" aria-label="Close">×</button>
+<div id="load"><h2>Import pressure history</h2><p>In Home Assistant, open History, select the pressure sensor and download the data. Use a week or more for a useful comparison.</p>
+<label id="drop">Choose or drop a CSV or JSON file<input type="file" id="file" accept=".csv,.json,.txt,text/csv,application/json"></label>
+<label>Units if missing in file<select id="unit"><option>hPa</option><option>Pa</option><option>kPa</option><option>mbar</option><option>inHg</option><option>mmHg</option><option>bar</option></select></label>
+<label id="multiple" hidden>Choose one sensor<select id="entity"></select></label><small>History CSV, REST history JSON, Recorder statistics JSON, or timestamp,pressure CSV. Use ISO dates with a time zone. Up to 32 MiB. Latest 180 days used for replay.</small>
+<button class="primary" id="analyze">Load history</button></div>
+<div id="link"><h2>Connect Home Assistant</h2><p>Read a snapshot of completed hourly means using the Recorder action. Requires a Home Assistant administrator and a trusted HTTPS endpoint.</p>
+<label>Home Assistant address<input id="url" type="url" placeholder="https://home.example.org" autocomplete="off"></label>
+<label>Pressure entity<input id="haentity" placeholder="sensor.aqara_pressure" autocomplete="off" spellcheck="false"></label>
+<label>Hourly weather entity (optional)<input id="weatherid" placeholder="weather.home" autocomplete="off" spellcheck="false"></label>
+<label>History<select id="days"><option value="30">30 days</option><option selected value="60">60 days</option><option value="90">90 days</option><option value="180">180 days</option></select></label>
+<label>Long-lived access token<input type="password" id="token" autocomplete="off" spellcheck="false"></label>
+<small>Only use a copy you control. This credential grants broad access. Verify the host before connecting. The page sends it directly to that host once, clears the field and closes the socket after import. Prefer a file for local HTTP or shared devices.</small>
+<button id="read" class="primary">Fetch history</button></div>
+<div id="explanation"><h2>Weather outlook</h2>
+<p>The landscape illustrates the pressure trend. It does not show measured sky conditions. The outlook starts at your latest reading. With a file, that time may be in the past.</p>
+<p>Rising pressure can suggest clearing, falling pressure can suggest unsettled weather, and small changes offer little evidence of a shift. These are broad cues. They cannot establish rain, temperature or severe weather.</p>
+<p>After four consecutive hours, a provisional outlook uses half the last three-hour change. With enough data, the winning model takes over. Six and twelve hours use similar historical periods independently.</p>
+<p>For hourly conditions, temperatures and precipitation chances, add a weather entity under Connect. Those values come from your provider. The demo uses simulated values.</p></div>
+<div id="guide"><h2>How scoring works</h2>
+<p>Each hour, five models predict the pressure change three hours ahead. Only outcomes already known at that point enter the rolling scores.</p>
+<div id="methods"></div>
+<p>The lowest seven-day mean absolute error (MAE) wins after 48 comparable outcomes. Until then the forecast uses Analog after 72 training windows. Ties favor the first listed model.</p>
+<p>The leaderboard pools the displayed period. Its winner may differ from the latest selection. Error reduction compares the decisions made at each past hour with persistence over the displayed period. A negative value means switching did worse. Warm-up hours are excluded.</p>
+<p>This is a historical replay. The final prediction starts at the last sample. Files are averaged within UTC hours, gaps are left empty and the chart uses your local time. Changes in pressure alone cannot confirm rain or severe weather.</p></div>
+<p id="error" role="alert"></p>
+</dialog>
+<script type="text/plain" id="worker">/*ENGINE*/</script>
+<script>/*APP*/</script></body></html>

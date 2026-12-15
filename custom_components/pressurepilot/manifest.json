@@ -1,0 +1,20 @@
+{
+  "domain": "pressurepilot",
+  "name": "Pressure Pilot",
+  "after_dependencies": [
+    "recorder"
+  ],
+  "codeowners": [
+    "@ejoliet"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/ejoliet/pressure-pilot#readme",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/ejoliet/pressure-pilot/issues",
+  "requirements": [],
+  "version": "0.3.0"
+}

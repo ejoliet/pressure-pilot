@@ -1,0 +1,308 @@
+.forecast {
+  container-type: inline-size;
+  font-family: "Pilot Sans", sans-serif;
+  color: #183c34;
+  font-variant-numeric: tabular-nums;
+}
+.forecast .sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8efdb, #fde9c5);
+  border-radius: 16px;
+  padding: 0;
+}
+.forecast .sky.wet {
+  background: linear-gradient(135deg, #e4ede9, #c8d8da);
+}
+.forecast .scape {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 72%;
+  height: 100%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 37%);
+}
+.forecast .skytext {
+  width: 50%;
+  padding: 40px 0 36px 44px;
+}
+.forecast h1,
+.forecast h2,
+.forecast p {
+  margin: 0;
+}
+.forecast h1 {
+  font:
+    480 3.25rem/1.04 "Pilot Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  max-width: 15ch;
+}
+.forecast .skytext p {
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 36ch;
+  margin: 15px 0 22px;
+}
+.forecast small {
+  font-size: 0.82rem;
+  color: #456057;
+  display: block;
+  line-height: 1.4;
+}
+.forecast .horizons {
+  display: inline-flex;
+  border: 1px solid #88a396;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+.forecast .horizons button {
+  border-radius: 24px;
+  padding: 9px 17px;
+  color: #193d34;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+  font:
+    600 0.87rem "Pilot Sans",
+    sans-serif;
+  cursor: pointer;
+}
+.forecast .horizons button[aria-pressed="true"] {
+  background: #153f36;
+  color: #fffdf2;
+}
+.forecast .horizons button[aria-pressed="false"]:hover {
+  background: #d8e1cc;
+}
+.forecast .horizons button:focus-visible {
+  outline: 3px solid #c47143;
+  outline-offset: -3px;
+}
+.forecast h2 {
+  font:
+    520 1.42rem/1.25 "Pilot Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.forecast .hours-head,
+.forecast .pressure-head,
+.forecast .profile-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.forecast .hours-head,
+.forecast .pressure-head {
+  margin: 27px 0 14px;
+}
+.forecast .pressure-head strong {
+  font:
+    600 1.22rem "Pilot Sans",
+    sans-serif;
+  margin: 0;
+}
+.forecast .hourly {
+  display: flex;
+  overflow: auto;
+  padding: 16px 0;
+  border-block: 1px solid #c6d1c7;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+.forecast .hourly div {
+  flex: 1 0 93px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: auto 41px auto auto auto;
+  align-items: center;
+  gap: 2px;
+  scroll-snap-align: start;
+  line-height: 1.35;
+}
+.forecast .hourly div + div {
+  border-left: 1px solid #dfe4d9;
+}
+.forecast .hourly svg {
+  width: 42px;
+  height: 37px;
+}
+.forecast .hourly time,
+.forecast .hourly small,
+.forecast .hourly span {
+  font-size: 0.78rem;
+}
+.forecast .hourly span {
+  font-weight: 550;
+}
+.forecast .hourly b {
+  font-size: 1.12rem;
+  font-weight: 620;
+}
+.forecast .profile {
+  width: 100%;
+  min-height: 140px;
+}
+.forecast .profile text {
+  fill: #4a635c;
+  font-size: 11px;
+}
+.forecast .profile-key {
+  font-size: 0.8rem;
+  color: #415e55;
+  justify-content: start;
+  gap: 14px;
+}
+.forecast .profile-key small {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+.forecast .profile-key span:before {
+  content: "";
+  display: inline-block;
+  width: 19px;
+  margin-right: 6px;
+  border-top: 2px solid #197565;
+  vertical-align: middle;
+}
+.forecast .profile-key span + span:before {
+  border-top: 2px dashed #bb562a;
+}
+.forecast .warning {
+  margin: 12px 0;
+  font-size: 0.85rem;
+  color: #88451f;
+}
+@container (max-width:930px) {
+  .forecast .skytext {
+    padding: 28px 0 28px 28px;
+    width: 48%;
+  }
+  .forecast h1 {
+    font-size: 2.6rem;
+  }
+  .forecast .skytext p {
+    font-size: 0.95rem;
+    max-width: 32ch;
+  }
+  .forecast .horizons button {
+    padding: 10px 13px;
+  }
+  .forecast .scape {
+    width: 69%;
+    height: 92%;
+  }
+}
+@container (max-width:710px) {
+  .forecast .skytext {
+    padding: 22px 20px 38cqw;
+    width: 100%;
+  }
+  .forecast h1 {
+    font-size: 2.1rem;
+    max-width: 23ch;
+  }
+  .forecast .skytext p {
+    max-width: 43ch;
+    margin: 10px 0 15px;
+  }
+  .forecast .scape {
+    width: 103%;
+    height: 42cqw;
+    mask-image: none;
+  }
+  .forecast .horizons button {
+    font-size: 0.83rem;
+    padding: 11px 14px;
+  }
+  .forecast .skytext small {
+    max-width: 64%;
+    font-size: 0.77rem;
+  }
+  .forecast .hourly div {
+    flex-basis: max(92px, 28%);
+  }
+  .forecast h2 {
+    font-size: 1.22rem;
+  }
+  .forecast .hours-head,
+  .forecast .pressure-head {
+    margin: 20px 0 10px;
+  }
+  .forecast .profile-key {
+    gap: 9px;
+  }
+}
+@container (max-width:365px) {
+  .forecast .skytext {
+    padding-inline: 15px;
+  }
+  .forecast h1 {
+    font-size: 1.9rem;
+  }
+  .forecast .horizons button {
+    padding: 10px 10px;
+  }
+  .forecast .profile-key small {
+    display: none;
+  }
+}
+.forecast .periods {
+  border-bottom: 1px solid #c6d1c7;
+}
+.forecast .periods button {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  justify-items: start;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-top: 1px solid #c6d1c7;
+  border-radius: 0;
+  padding: 13px 0;
+  font:
+    400 0.92rem "Pilot Sans",
+    sans-serif;
+  cursor: pointer;
+  gap: 10px;
+}
+.forecast .periods button:hover {
+  background: #eef1e8;
+}
+.forecast .periods button:focus-visible {
+  outline: 2px solid #b65329;
+}
+.forecast .periods time,
+.forecast .periods span {
+  font-size: 0.84rem;
+  color: #405c54;
+}
+.forecast .periods b {
+  font-weight: 570;
+}
+.forecast .hours-head small {
+  overflow-wrap: anywhere;
+}
+@container (max-width:500px) {
+  .forecast .periods button {
+    font-size: 0.83rem;
+    grid-template-columns: 62px 1fr auto;
+    gap: 7px;
+  }
+  .forecast .periods time,
+  .forecast .periods span {
+    font-size: 0.75rem;
+  }
+}
